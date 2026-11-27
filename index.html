@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b08">
   <title>TarantulaFence — Cyber training and tactical command software</title>
   <meta name="description" content="TarantulaFence builds self-hosted software for cyber exercises (CyberRange) and tactical command and control (OPS).">
   <link rel="icon" href="https://tarantulafence.com/favicon.ico?v=2">
@@ -22,7 +23,8 @@
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    html { background: var(--bg); scroll-behavior: smooth; }
+    html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    section, #products { scroll-margin-top: 68px; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -96,7 +98,7 @@
     footer nav { font-size: 13px; gap: 20px; }
 
     @media (max-width: 900px) {
-      nav a:not(.btn) { display: none; }
+      nav { gap: 18px; font-size: 13px; }
       .hero { padding: 72px 0 64px; }
       .hero .wrap, .products { grid-template-columns: 1fr; gap: 40px; }
       .hero .mark { display: none; }
@@ -107,9 +109,27 @@
     }
     @media (max-width: 520px) {
       .wrap { padding: 0 16px; }
+      header .wrap { height: 58px; }
+      section, #products { scroll-margin-top: 58px; }
+      .brand { gap: 10px; font-size: 15px; }
+      .brand img { width: 26px; height: 26px; }
+      .hero { padding: 56px 0 48px; }
+      .hero p.lead { font-size: 17px; }
+      .hero .actions .btn { flex: 1; justify-content: center; min-height: 48px; }
+      section { padding: 56px 0; }
+      .head { margin-bottom: 32px; }
+      .head h2 { font-size: 28px; }
+      .head p { font-size: 16px; }
+      /* crop the mockup's outer margin so the app window fills the card edge to edge */
+      .product .art { width: 107.143%; max-width: none; margin: -3.571% 0 -3.571% -3.571%; border-bottom: 0; }
+      .product h3 { font-size: 24px; }
+      .product .more { min-height: 44px; display: flex; align-items: center; }
       .principles ul { grid-template-columns: 1fr; }
       .principles li { padding: 18px 0; border-top: 1px solid var(--line); }
       .product .body { padding: 24px; }
+    }
+    @media (max-width: 360px) {
+      nav a[href="#who"] { display: none; }
     }
   </style>
 </head>
@@ -160,17 +180,97 @@
         </div>
         <div class="products">
           <a class="product" href="cyberrange/">
-            <svg class="art" viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g fill="none" stroke="#3a4220" stroke-width="1.5"><path d="M80 45 L190 85 L300 125"/><path d="M80 125 L190 85 L300 45"/></g>
-              <g fill="#0f110b" stroke="#5f6b35" stroke-width="1.2">
-                <rect x="40" y="25" width="80" height="40" rx="5"/><rect x="40" y="105" width="80" height="40" rx="5"/>
-                <rect x="260" y="25" width="80" height="40" rx="5"/><rect x="260" y="105" width="80" height="40" rx="5"/>
+            <svg class="art" viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <pattern id="cr-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#22271a"/></pattern>
+                <radialGradient id="cr-glow"><stop offset="0" stop-color="#a3b35f" stop-opacity=".22"/><stop offset="1" stop-color="#a3b35f" stop-opacity="0"/></radialGradient>
+                <linearGradient id="cr-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11130c"/><stop offset="1" stop-color="#0b0c08"/></linearGradient>
+                <clipPath id="cr-win"><rect x="16" y="16" width="448" height="238" rx="8"/></clipPath>
+              </defs>
+              <rect width="480" height="270" fill="url(#cr-bg)"/>
+              <g clip-path="url(#cr-win)">
+                <rect x="16" y="16" width="448" height="238" fill="#0e100a"/>
+                <rect x="48" y="42" width="416" height="188" fill="url(#cr-dots)"/>
+                <!-- title bar -->
+                <rect x="16" y="16" width="448" height="26" fill="#151810"/>
+                <path d="M16 41.5H464" stroke="#262b1c"/>
+                <g fill="#2f3524"><circle cx="30" cy="29" r="3.5"/><circle cx="42" cy="29" r="3.5"/><circle cx="54" cy="29" r="3.5"/></g>
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">
+                  <text x="240" y="32" fill="#8a9070" text-anchor="middle" letter-spacing=".04em">range.yml — Topology</text>
+                  <circle cx="404" cy="29" r="2.5" fill="#a3b35f"/>
+                  <text x="452" y="32" fill="#a3b35f" text-anchor="end" letter-spacing=".1em">RUNNING</text>
+                </g>
+                <!-- tool rail -->
+                <rect x="16" y="42" width="32" height="188" fill="#0f110b"/>
+                <path d="M47.5 42V230" stroke="#262b1c"/>
+                <rect x="22" y="52" width="20" height="20" rx="4" fill="#1d2213"/>
+                <g fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M28 57l9 4-4 1.5-1.5 4z" stroke="#a3b35f"/>
+                  <rect x="27" y="83" width="10" height="8" rx="1.5" stroke="#5f6b35"/>
+                  <path d="M27 110h10M32 105v10" stroke="#5f6b35"/>
+                  <circle cx="32" cy="136" r="5" stroke="#5f6b35"/><path d="M32 133.5V136l1.8 1.2" stroke="#5f6b35"/>
+                </g>
+                <!-- links -->
+                <g fill="none" stroke="#3f4825" stroke-width="1.4">
+                  <path d="M168 82H200Q212 82 212 94V126Q212 136 222 136H230"/>
+                  <path d="M168 190H200Q212 190 212 178V146Q212 136 222 136H230"/>
+                  <path d="M344 82H312Q300 82 300 94V126Q300 136 290 136H282"/>
+                </g>
+                <path d="M344 190H312Q300 190 300 178V146Q300 136 290 136H282" fill="none" stroke="#a3b35f" stroke-width="1.4" stroke-dasharray="4 3"/>
+                <g fill="#a3b35f"><circle cx="186" cy="82" r="2"/><circle cx="212" cy="164" r="2"/><circle cx="300" cy="106" r="2" opacity=".6"/></g>
+                <!-- VPN lock -->
+                <circle cx="328" cy="190" r="9" fill="#0e100a" stroke="#a3b35f"/>
+                <path d="M325.5 189v-2a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="#a3b35f" stroke-width="1.2"/>
+                <rect x="323.5" y="188.5" width="9" height="6.5" rx="1.2" fill="#a3b35f"/>
+                <!-- router -->
+                <circle cx="256" cy="136" r="62" fill="url(#cr-glow)"/>
+                <circle cx="256" cy="136" r="26" fill="#151810" stroke="#a3b35f" stroke-width="1.5"/>
+                <circle cx="256" cy="136" r="31" fill="none" stroke="#a3b35f" stroke-opacity=".25"/>
+                <path d="M256 124l9 3.5v6.5c0 6-4 9.5-9 11.5-5-2-9-5.5-9-11.5v-6.5z" fill="rgba(163,179,95,.12)" stroke="#a3b35f" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M252 135l3 3 5-5.5" fill="none" stroke="#a3b35f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
+                  <rect x="219" y="177" width="74" height="15" rx="7.5" fill="#151810" stroke="#313724"/>
+                  <text x="256" y="187.2" font-size="7" fill="#a3b35f" letter-spacing=".04em">DENY-BY-DEFAULT</text>
+                </g>
+                <!-- nodes -->
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+                  <g>
+                    <rect x="72" y="62" width="96" height="40" rx="6" fill="#141710" stroke="#3a4220"/>
+                    <circle cx="90" cy="82" r="6" fill="none" stroke="#a3b35f" stroke-width="1.2"/><path d="M84 82h12M90 76c-3 3.5-3 8.5 0 12M90 76c3 3.5 3 8.5 0 12" fill="none" stroke="#a3b35f" stroke-width="1"/>
+                    <text x="104" y="79" font-size="9" font-weight="700" fill="#dfe1d3" letter-spacing=".06em">DMZ</text>
+                    <text x="104" y="91" font-size="7.5" fill="#6b705c">10.0.1.0/24</text>
+                  </g>
+                  <g>
+                    <rect x="72" y="170" width="96" height="40" rx="6" fill="#141710" stroke="#3a4220"/>
+                    <rect x="84" y="184" width="12" height="8" rx="1.2" fill="none" stroke="#a3b35f" stroke-width="1.2"/><path d="M87 196h6M90 192v4" stroke="#a3b35f" stroke-width="1.2"/>
+                    <text x="104" y="187" font-size="9" font-weight="700" fill="#dfe1d3" letter-spacing=".06em">OFFICE</text>
+                    <text x="104" y="199" font-size="7.5" fill="#6b705c">10.0.2.0/24</text>
+                  </g>
+                  <g>
+                    <rect x="344" y="62" width="96" height="40" rx="6" fill="#141710" stroke="#3a4220"/>
+                    <g fill="none" stroke="#a3b35f" stroke-width="1.2"><rect x="356" y="75" width="12" height="5" rx="1"/><rect x="356" y="83" width="12" height="5" rx="1"/></g>
+                    <g fill="#a3b35f"><circle cx="359" cy="77.5" r=".9"/><circle cx="359" cy="85.5" r=".9"/></g>
+                    <text x="376" y="79" font-size="9" font-weight="700" fill="#dfe1d3" letter-spacing=".06em">SERVERS</text>
+                    <text x="376" y="91" font-size="7.5" fill="#6b705c">10.0.3.0/24</text>
+                  </g>
+                  <g>
+                    <rect x="344" y="170" width="96" height="40" rx="6" fill="#161a0f" stroke="#a3b35f" stroke-opacity=".7"/>
+                    <circle cx="362" cy="186" r="3" fill="none" stroke="#a3b35f" stroke-width="1.2"/><path d="M356 196c0-4 3-6 6-6s6 2 6 6" fill="none" stroke="#a3b35f" stroke-width="1.2"/>
+                    <text x="376" y="187" font-size="9" font-weight="700" fill="#dfe1d3" letter-spacing=".06em">TEAM A</text>
+                    <text x="376" y="199" font-size="7.5" fill="#a3b35f">wg0 · up</text>
+                  </g>
+                </g>
+                <!-- status bar -->
+                <rect x="16" y="230" width="448" height="24" fill="#0f110b"/>
+                <path d="M16 230.5H464" stroke="#262b1c"/>
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" letter-spacing=".06em">
+                  <text x="60" y="245" fill="#6b705c">4 SEGMENTS · 14 HOSTS · VPN 3/3</text>
+                  <text x="374" y="245" fill="#8a9070" text-anchor="end">FLAGS 7/12</text>
+                </g>
+                <rect x="380" y="239.5" width="72" height="5" rx="2.5" fill="#23271a"/>
+                <rect x="380" y="239.5" width="42" height="5" rx="2.5" fill="#a3b35f"/>
               </g>
-              <g font-family="ui-monospace, Menlo, monospace" font-size="8" fill="#8a9070" letter-spacing=".08em">
-                <text x="50" y="49">DMZ</text><text x="50" y="129">OFFICE</text><text x="270" y="49">TEAM A</text><text x="270" y="129">SERVERS</text>
-              </g>
-              <circle cx="190" cy="85" r="22" fill="#151810" stroke="#a3b35f" stroke-width="1.5"/>
-              <path d="M180 85H200M190 75V95" stroke="#a3b35f" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="16.5" y="16.5" width="447" height="237" rx="7.5" fill="none" stroke="#2a2f1f"/>
             </svg>
             <div class="body">
               <div class="eyebrow">Cyber exercises</div>
@@ -186,21 +286,112 @@
             </div>
           </a>
           <a class="product" href="ops/">
-            <svg class="art" viewBox="0 0 380 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs><pattern id="g" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#1c2013"/></pattern></defs>
-              <rect x="20" y="15" width="230" height="140" rx="5" fill="url(#g)" stroke="#23271a"/>
-              <path d="M110 15 C 120 60, 145 100, 155 155" fill="none" stroke="#5f6b35" stroke-width="1.3" stroke-dasharray="6 4"/>
-              <path d="M50 140 C 90 115, 110 105, 150 98 S 205 70, 222 52" fill="none" stroke="#a3b35f" stroke-width="1.5"/>
-              <path d="M205 34 C 230 28, 240 52, 230 66 C 216 82, 192 74, 192 58 C 190 45, 196 36, 205 34 Z" fill="rgba(163,179,95,.08)" stroke="#a3b35f" stroke-width="1.2"/>
-              <rect x="62" y="56" width="16" height="11" rx="1" fill="#1a2233" stroke="#7fb2ff" stroke-width="1.1"/>
-              <path d="M170 98 l7 7 -7 7 -7 -7 Z" fill="#2a110e" stroke="#ff6b5a" stroke-width="1.2"/>
-              <g font-family="ui-monospace, Menlo, monospace" font-size="7.5">
-                <rect x="262" y="15" width="100" height="140" rx="5" fill="#0f110b" stroke="#23271a"/>
-                <text x="272" y="32" fill="#6b705c" letter-spacing=".1em">REPORTS</text>
-                <text x="272" y="56" fill="#ff8a7a">FLASH</text><text x="272" y="68" fill="#c9cbbf">SALTA</text>
-                <text x="272" y="92" fill="#a3b35f">PRIORITY</text><text x="272" y="104" fill="#c9cbbf">POSREP CP2</text>
-                <text x="272" y="128" fill="#ffb347">IMMEDIATE</text><text x="272" y="140" fill="#c9cbbf">9-LINE</text>
+            <svg class="art" viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <pattern id="ops-grid" width="44" height="44" patternUnits="userSpaceOnUse" x="16" y="42"><path d="M44 0H0V44" fill="none" stroke="#1b1f13"/></pattern>
+                <linearGradient id="ops-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11130c"/><stop offset="1" stop-color="#0b0c08"/></linearGradient>
+                <marker id="ops-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3b35f"/></marker>
+                <clipPath id="ops-win"><rect x="16" y="16" width="448" height="238" rx="8"/></clipPath>
+                <clipPath id="ops-map"><rect x="16" y="42" width="308" height="188"/></clipPath>
+              </defs>
+              <rect width="480" height="270" fill="url(#ops-bg)"/>
+              <g clip-path="url(#ops-win)">
+                <rect x="16" y="16" width="448" height="238" fill="#0e100a"/>
+                <!-- map -->
+                <g clip-path="url(#ops-map)">
+                  <rect x="16" y="42" width="308" height="188" fill="url(#ops-grid)"/>
+                  <g fill="none" stroke="#20251a" stroke-width="1">
+                    <path d="M180 70c40-12 82 4 88 34s-22 52-62 50-66-22-62-48 14-31 36-36z"/>
+                    <path d="M190 86c26-8 54 2 58 22s-14 34-40 33-44-14-42-32 8-20 24-23z"/>
+                    <path d="M202 100c14-4 30 1 32 12s-8 18-22 18-24-7-23-17 4-11 13-13z"/>
+                    <path d="M40 60c30 10 40 40 20 60s-10 50 10 70"/>
+                    <path d="M28 76c22 10 28 32 14 48s-6 40 8 58"/>
+                  </g>
+                  <path d="M16 214c40-6 70-30 98-34s52 10 86 4 70-40 124-44" fill="none" stroke="#1e2c36" stroke-width="5" stroke-linecap="round"/>
+                  <!-- phase line -->
+                  <path d="M132 42c8 50 18 110 34 188" fill="none" stroke="#5f6b35" stroke-width="1.3" stroke-dasharray="7 4"/>
+                  <!-- objective -->
+                  <path d="M228 74c22-6 40 8 38 26s-20 26-38 22-26-14-24-28 10-18 24-20z" fill="rgba(163,179,95,.08)" stroke="#a3b35f" stroke-width="1.3" stroke-dasharray="3 2"/>
+                  <!-- axis of advance -->
+                  <path d="M66 196C100 176 120 160 156 150S206 130 222 112" fill="none" stroke="#a3b35f" stroke-width="1.6" marker-end="url(#ops-arrow)"/>
+                  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" letter-spacing=".08em">
+                    <text x="140" y="56" fill="#7c874a">PL BLUE</text>
+                    <text x="236" y="70" fill="#a3b35f" font-weight="700">OBJ IRON</text>
+                    <g fill="#4a4f3e" font-size="7"><text x="58" y="52">34</text><text x="102" y="52">35</text><text x="190" y="52">37</text><text x="278" y="52">39</text></g>
+                  </g>
+                  <!-- friendly units (NATO: rectangle, infantry X) -->
+                  <g stroke="#7fb2ff" stroke-width="1.2" fill="#15202f">
+                    <rect x="54" y="186" width="22" height="14" rx="1"/><path d="M54 186l22 14M76 186l-22 14" fill="none"/>
+                    <rect x="118" y="146" width="22" height="14" rx="1"/><path d="M118 146l22 14M140 146l-22 14" fill="none"/>
+                    <rect x="92" y="96" width="22" height="14" rx="1"/><path d="M103 96v14" fill="none"/><ellipse cx="103" cy="103" rx="6" ry="4" fill="none"/>
+                  </g>
+                  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="6.5" fill="#7fb2ff" text-anchor="middle">
+                    <text x="65" y="182">II</text><text x="129" y="142">I</text><text x="103" y="92">I</text>
+                  </g>
+                  <!-- selected unit tag -->
+                  <rect x="146" y="158" width="52" height="15" rx="3" fill="#121a24" stroke="#2f4a6b"/>
+                  <text x="172" y="168.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7" fill="#b9d4ff" text-anchor="middle">1/A COY</text>
+                  <!-- hostile units (diamond) -->
+                  <g stroke="#ff6b5a" stroke-width="1.2" fill="#2a110e">
+                    <path d="M248 88l9 9-9 9-9-9z"/><path d="M243.5 92.5l9 9M252.5 92.5l-9 9" fill="none"/>
+                    <path d="M286 128l9 9-9 9-9-9z"/><path d="M281.5 132.5l9 9M290.5 132.5l-9 9" fill="none"/>
+                  </g>
+                  <!-- compass + scale -->
+                  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" fill="#8a9070">
+                    <path d="M306 58l4 10h-8z" fill="#8a9070"/><text x="306" y="78" text-anchor="middle">N</text>
+                    <path d="M28 220h44M28 217v6M50 218v4M72 217v6" fill="none" stroke="#6b705c"/><text x="78" y="223" fill="#6b705c">1 km</text>
+                  </g>
+                </g>
+                <!-- title bar -->
+                <rect x="16" y="16" width="448" height="26" fill="#151810"/>
+                <path d="M16 41.5H464" stroke="#262b1c"/>
+                <g fill="#2f3524"><circle cx="30" cy="29" r="3.5"/><circle cx="42" cy="29" r="3.5"/><circle cx="54" cy="29" r="3.5"/></g>
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">
+                  <text x="240" y="32" fill="#8a9070" text-anchor="middle" letter-spacing=".04em">OPS — Common Operating Picture</text>
+                  <circle cx="420" cy="29" r="2.5" fill="#ff6b5a"/>
+                  <text x="452" y="32" fill="#ff8a7a" text-anchor="end" letter-spacing=".1em">LIVE</text>
+                </g>
+                <!-- reports panel -->
+                <rect x="324" y="42" width="140" height="188" fill="#0f110b"/>
+                <path d="M323.5 42V230" stroke="#262b1c"/>
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+                  <text x="334" y="59" font-size="7.5" fill="#6b705c" letter-spacing=".12em">REPORTS</text>
+                  <rect x="436" y="51" width="18" height="11" rx="5.5" fill="#1d2213"/><text x="445" y="59" font-size="7" fill="#a3b35f" text-anchor="middle">4</text>
+                  <g>
+                    <rect x="332" y="68" width="124" height="36" rx="4" fill="#171a11" stroke="#3a2420"/>
+                    <rect x="332" y="68" width="3" height="36" rx="1.5" fill="#ff6b5a"/>
+                    <text x="342" y="81" font-size="7.5" font-weight="700" fill="#ff8a7a" letter-spacing=".08em">FLASH</text><text x="448" y="81" font-size="7" fill="#6b705c" text-anchor="end">14:32Z</text>
+                    <text x="342" y="95" font-size="8" fill="#dfe1d3">SALTA · 2× BTR</text>
+                  </g>
+                  <g>
+                    <rect x="332" y="110" width="124" height="36" rx="4" fill="#141710" stroke="#262b1c"/>
+                    <rect x="332" y="110" width="3" height="36" rx="1.5" fill="#ffb347"/>
+                    <text x="342" y="123" font-size="7.5" font-weight="700" fill="#ffb347" letter-spacing=".08em">IMMEDIATE</text><text x="448" y="123" font-size="7" fill="#6b705c" text-anchor="end">14:27Z</text>
+                    <text x="342" y="137" font-size="8" fill="#dfe1d3">9-LINE MEDEVAC</text>
+                  </g>
+                  <g>
+                    <rect x="332" y="152" width="124" height="36" rx="4" fill="#141710" stroke="#262b1c"/>
+                    <rect x="332" y="152" width="3" height="36" rx="1.5" fill="#a3b35f"/>
+                    <text x="342" y="165" font-size="7.5" font-weight="700" fill="#a3b35f" letter-spacing=".08em">PRIORITY</text><text x="448" y="165" font-size="7" fill="#6b705c" text-anchor="end">14:19Z</text>
+                    <text x="342" y="179" font-size="8" fill="#dfe1d3">POSREP · CP2</text>
+                  </g>
+                  <g opacity=".55">
+                    <rect x="332" y="194" width="124" height="36" rx="4" fill="#141710" stroke="#262b1c"/>
+                    <rect x="332" y="194" width="3" height="36" rx="1.5" fill="#6b705c"/>
+                    <text x="342" y="207" font-size="7.5" font-weight="700" fill="#9a9e8c" letter-spacing=".08em">ROUTINE</text><text x="448" y="207" font-size="7" fill="#6b705c" text-anchor="end">14:02Z</text>
+                    <text x="342" y="221" font-size="8" fill="#dfe1d3">RFI · BRIDGE</text>
+                  </g>
+                </g>
+                <!-- status bar -->
+                <rect x="16" y="230" width="448" height="24" fill="#0f110b"/>
+                <path d="M16 230.5H464" stroke="#262b1c"/>
+                <g fill="none" stroke="#a3b35f" stroke-width="1.1"><rect x="27" y="240" width="9" height="7" rx="1.2"/><path d="M29 240v-2a2.5 2.5 0 0 1 5 0v2"/></g>
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" letter-spacing=".06em">
+                  <text x="42" y="246" fill="#8a9070">E2E ENCRYPTED · 6 UNITS · 0 QUEUED</text>
+                  <text x="452" y="246" fill="#6b705c" text-anchor="end">35V LF 4521 7782</text>
+                </g>
               </g>
+              <rect x="16.5" y="16.5" width="447" height="237" rx="7.5" fill="none" stroke="#2a2f1f"/>
             </svg>
             <div class="body">
               <div class="eyebrow">Command &amp; control</div>

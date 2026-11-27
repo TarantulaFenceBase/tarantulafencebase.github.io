@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b08">
   <title>OPS · TarantulaFence</title>
   <meta name="description" content="OPS is a command and control system: blue-force tracking, NATO-style combat reports and orders, a live ops-center picture, end-to-end encrypted.">
   <link rel="icon" href="../favicon.ico?v=2">
@@ -23,7 +24,7 @@
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
     a { color: var(--accent); text-decoration: none; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -107,7 +108,17 @@
     footer nav { font-size: 13px; gap: 20px; }
 
     @media (max-width: 900px) {
-      header nav { display: none; }
+      /* section links become a swipeable row under the brand */
+      html { scroll-padding-top: 112px; }
+      header .wrap { flex-wrap: wrap; height: auto; gap: 0; }
+      .brand { height: 58px; }
+      header nav { width: calc(100% + 48px); margin: 0 -24px; padding: 0 24px; height: 44px; gap: 24px; overflow-x: auto; white-space: nowrap; border-top: 1px solid var(--line); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      header nav::-webkit-scrollbar { display: none; }
+      header nav a { display: flex; align-items: center; height: 100%; flex: none; }
+      /* wide diagrams keep a readable size and scroll sideways */
+      .diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .diagram svg { min-width: 680px; }
+      .diagram::before { content: "Swipe to see the full diagram \2192"; position: sticky; left: 0; display: block; margin-bottom: 12px; font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
       .hero { padding: 72px 0 64px; }
       section { padding: 72px 0; }
       .two { grid-template-columns: 1fr; gap: 32px; }
@@ -116,6 +127,21 @@
       .wrap { padding: 0 16px; }
       .card { padding: 22px; }
       th, td { padding: 12px 14px; }
+      header nav { width: calc(100% + 32px); margin: 0 -16px; padding: 0 16px; gap: 22px; }
+      .hero { padding: 56px 0 48px; }
+      .lead { font-size: 17px; }
+      section { padding: 56px 0; }
+      h2 { font-size: 26px; }
+      .sub { font-size: 16px; margin-bottom: 28px; }
+      pre { padding: 18px; font-size: 12.5px; }
+      .diagram { padding: 14px; }
+      table { font-size: 14px; }
+      td:first-child { white-space: normal; width: 38%; }
+    }
+    @media (max-width: 380px) {
+      .brand { gap: 10px; font-size: 15px; }
+      .brand img { width: 26px; height: 26px; }
+      .brand .product::before { margin-right: 10px; }
     }
   </style>
 </head>
